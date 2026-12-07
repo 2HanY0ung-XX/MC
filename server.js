@@ -5,7 +5,7 @@ const PORT=process.env.PORT||3000,FILE=path.join(__dirname,'rooms.json'),NAME=/^
 let rooms={};try{rooms=JSON.parse(fs.readFileSync(FILE,'utf8'))}catch(e){}
 const live={};let dirty=false;
 const server=http.createServer((req,res)=>{
-  if(req.url==='/'||req.url==='/index.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(fs.readFileSync(path.join(__dirname,'public','index.html')))}
+ if(req.url==='/'||req.url==='/index.html'){const f=[path.join(__dirname,'public','index.html'),path.join(__dirname,'index.html')].find(p=>fs.existsSync(p));if(!f){res.writeHead(500);res.end('index.html not found');return}res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(fs.readFileSync(f))}
   else if(req.url==='/health'){res.writeHead(200);res.end('ok')}
   else{res.writeHead(404);res.end('not found')}});
 const wss=new WebSocketServer({server,maxPayload:4096});
